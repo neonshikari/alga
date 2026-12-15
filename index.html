@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tenge Converter — KZT to USD & RUB</title>
+    <meta
+      name="description"
+      content="Minimalistic currency converter from Kazakhstani Tenge (KZT) to US Dollar (USD) and Russian Ruble (RUB) simultaneously."
+    />
+    <meta name="theme-color" content="#F8FAFC" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Tenge" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <meta property="og:title" content="Tenge Converter — KZT to USD & RUB" />
+    <meta
+      property="og:description"
+      content="Minimalistic currency converter from Kazakhstani Tenge (KZT) to US Dollar (USD) and Russian Ruble (RUB) simultaneously."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      try {
+        if (localStorage.getItem('tenge_converter_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+          var themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (themeMeta) themeMeta.setAttribute('content', '#000000');
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="bg-[#F8FAFC] dark:bg-black text-[#0F172A] dark:text-neutral-50 antialiased selection:bg-blue-100 selection:text-blue-900 dark:selection:bg-blue-950 dark:selection:text-blue-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

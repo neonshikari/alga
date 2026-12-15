@@ -1,0 +1,6 @@
+{
+  "name": "Tenge Converter",
+  "description": "Minimalistic currency converter from Kazakhstani Tenge (KZT) to US Dollar (USD) and Russian Ruble (RUB) simultaneously.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
