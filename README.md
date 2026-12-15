@@ -23,7 +23,7 @@ The repository includes `.github/workflows/android-apk.yml` configured to run on
 ### Option 2: Android Studio / Gradle Locally
 
 1. Open the `android` directory in **Android Studio** (or run from a terminal inside `android/`).
-2. Let Gradle sync (JDK 17, Android SDK 35, Gradle 8.9).
+2. Let Gradle sync (JDK 17, Android SDK 35, Gradle 9.9.4).
 3. Run **Build → Build Bundle(s) / APK(s) → Build APK(s)** or execute:
 
 ```bash
