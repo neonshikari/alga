@@ -16,10 +16,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -88,8 +86,6 @@ fun ConverterScreen(
                 .fillMaxSize()
                 .background(palette.background)
                 .padding(innerPadding)
-                .statusBarsPadding()
-                .navigationBarsPadding()
                 .imePadding(),
             contentAlignment = Alignment.TopCenter
         ) {
@@ -249,9 +245,10 @@ fun ConverterScreen(
                         )
                     }
 
+                    val activeKzt = state.activeKztNumeric
                     for (amount in CurrencyMath.HERO_PRESETS) {
-                        val isSelected = state.activeKztNumeric != null &&
-                            abs(state.activeKztNumeric!! - amount) < 0.01
+                        val isSelected = activeKzt != null &&
+                            abs(activeKzt - amount) < 0.01
                         Surface(
                             shape = RoundedCornerShape(8.dp),
                             color = if (isSelected) palette.presetSelectedBg else palette.card,
@@ -555,7 +552,7 @@ private fun formatLocalTime(isoUtc: String, lang: Language): String {
             timeZone = TimeZone.getTimeZone("UTC")
         }
         val date = parser.parse(isoUtc) ?: return ""
-        val locale = if (lang == Language.RU) Locale("ru", "RU") else Locale.US
+        val locale = if (lang == Language.RU) Locale.forLanguageTag("ru-RU") else Locale.US
         SimpleDateFormat("HH:mm", locale).format(date)
     } catch (_: Exception) {
         ""

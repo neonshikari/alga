@@ -1,32 +1,34 @@
-# Tenge Converter (Standalone PWA)
+# Tenge Converter (Android App)
 
-Minimalistic currency converter from Kazakhstani Tenge (`KZT`) into US Dollars (`USD`) and Russian Rubles (`RUB`) simultaneously, with Light & Dark OLED themes, English/Russian localization, and installable Android PWA support.
+Native Android currency converter built with **Kotlin** and **Jetpack Compose** (`android/`) for converting Kazakhstani Tenge (`KZT`, `₸`) simultaneously into US Dollars (`USD`, `$`) and Russian Rubles (`RUB`, `₽`).
 
-## Running Standalone Outside AI Studio
+## Features
 
-Because Kazakhstan (NBK) and Russia (CBR) central bank feeds do not allow direct cross-origin requests from a browser, running the included Node server gives you the 3-source combined average (`ExchangeRate-API` + `NBK` + `CBR`).
+- **Simultaneous bidirectional conversion**: Edit any of `KZT`, `USD`, or `RUB` to recalculate the other two in real time. All inputs start empty on launch.
+- **3-source combined market rate**: Fetches live rates from Global Mid-Market (`ExchangeRate-API`), the National Bank of Kazakhstan (`NBK`), and the Central Bank of Russia (`CBR`), and calculates the combined average.
+- **Offline fallback (no internet required)**: Caches the latest fetched bank rates locally in `SharedPreferences` and falls back to cached rates—or built-in reference rates on first launch—when offline.
+- **Custom rates & presets**: Quick amount chips, common conversion table, tap-to-copy amounts, and manual rate overrides.
+- **Themes & languages**: Light mode and pure black (`#000000`) Dark OLED mode, plus English (`EN`) and Russian (`RU`).
 
-### 1. Run Locally (Node 22+)
+## Building the Android APK
+
+### Option 1: GitHub Actions (Automated & Manual Trigger)
+
+The repository includes `.github/workflows/android-apk.yml` configured to run on push/PR to `main`/`master` and manually via **workflow_dispatch**:
+
+1. Push this repository to GitHub.
+2. Open the **Actions** tab, select **Build Android APK**, and click **Run workflow** (or push a commit).
+3. Download the compiled `tenge-converter-debug-apk` artifact containing `app-debug.apk` and install it on your Android device.
+
+### Option 2: Android Studio / Gradle Locally
+
+1. Open the `android` directory in **Android Studio** (or run from a terminal inside `android/`).
+2. Let Gradle sync (JDK 17, Android SDK 35, Gradle 8.9).
+3. Run **Build → Build Bundle(s) / APK(s) → Build APK(s)** or execute:
 
 ```bash
-npm install
-npm run build
-npm start
+cd android
+gradle testDebugUnitTest assembleDebug
 ```
 
-The server listens on `http://0.0.0.0:3000` (or `process.env.PORT`).
-
-### 2. Host Online (Free Cloud / VPS)
-
-Deploy the repository to any Node host with HTTPS (required by Android Chrome for PWA installation), such as **Render**, **Railway**, **Fly.io**, or **Google Cloud Run**:
-
-- **Build command:** `npm install && npm run build`
-- **Start command:** `npm start`
-
-*(If hosted as a static site from `dist/` without Node, the converter automatically falls back to direct global mid-market rates and caches the last fetched rates locally.)*
-
-### 3. Install on Android Home Screen
-
-1. Open your deployed HTTPS URL in **Chrome on Android**.
-2. Tap the in-app **Install** button in the top-right header (or open Chrome's **⋮** menu and tap **Install app** / **Add to Home screen**).
-3. Launch **Tenge** directly from your Android home screen — it opens standalone without the browser bar and continues working offline using cached rates.
+The generated APK will be at `android/app/build/outputs/apk/debug/app-debug.apk`.
